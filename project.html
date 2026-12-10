@@ -1,0 +1,75 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Project Details | ArchNova</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+
+        <a href="index.html" class="logo">ArchNova.</a>
+
+        <nav class="navigation">
+            <a href="index.html">Explore</a>
+            <a href="index.html">Categories</a>
+            <a href="#">Sheet Designer</a>
+        </nav>
+
+        <div class="language">
+            <span>EN</span> / <span>FA</span>
+        </div>
+
+    </header>
+
+    <main id="projectDetails">
+
+        <!-- Project information will appear here -->
+
+    </main>
+
+    <script src="js/data.js"></script>
+    <script src="js/project.js"></script>
+
+    <!-- Smooth Page Exit Script -->
+     <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        document.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function (event) {
+
+                const destination = link.getAttribute("href");
+
+                if (
+                    destination &&
+                    !destination.startsWith("#") &&
+                    !destination.startsWith("http") &&
+                    !link.hasAttribute("target")
+                ) {
+                    event.preventDefault();
+
+                    document.body.classList.add("page-exit");
+
+                    setTimeout(function () {
+                        window.location.href = destination;
+                    }, 300);
+                }
+
+            });
+
+        });
+
+    });
+</script>
+
+
+</body>
+</html>
