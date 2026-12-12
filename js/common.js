@@ -394,3 +394,8 @@ document.addEventListener("click", function (event) {
         }, 280);
     }
 });
+
+// رفع مشکل صفحه سفید هنگام زدن دکمه بازگشت (Back) مرورگر
+window.addEventListener("pageshow", function () {
+    document.body.classList.remove("page-exit");
+});
