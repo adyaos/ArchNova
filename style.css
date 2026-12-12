@@ -1621,3 +1621,261 @@ html[dir="rtl"] .helper-note {
 html[dir="rtl"] .sheet-meta-group {
     text-align: left;
 }
+/* =========================================================
+   NASTALIQ DISPLAY FONT (GULZAR)
+   ========================================================= */
+
+/* شعار فارسی صفحه اصلی (حتی وقتی سایت روی حالت انگلیسی است) */
+html[dir="ltr"] .persian-text {
+    font-family: "Gulzar", serif;
+    font-size: 32px;
+    line-height: 2;
+    font-weight: normal;
+}
+
+/* زیرعنوان فارسی پروژه‌ها در حالت انگلیسی */
+html[dir="ltr"] .section-heading p,
+html[dir="ltr"] .sidebar-header p {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* تیترها و عنوان‌های اصلی در حالت فارسی (نستعلیق) */
+html[dir="rtl"] .hero h1,
+html[dir="rtl"] .section-heading h2,
+html[dir="rtl"] .categories h2,
+html[dir="rtl"] .project-card h3,
+html[dir="rtl"] .project-detail-overlay h1,
+html[dir="rtl"] .project-description h2,
+html[dir="rtl"] .project-gallery h2,
+html[dir="rtl"] .sidebar-header h2,
+html[dir="rtl"] .filter-panel-header h3,
+html[dir="rtl"] .sheet-title-group h1,
+html[dir="rtl"] .category-list article {
+    font-family: "Gulzar", "Vazirmatn", serif;
+    font-weight: normal;
+    line-height: 1.85;
+}
+
+/* تنظیم فاصله خطوط تیتر بزرگ صفحه اول تا حروف نستعلیق روی هم نیفتند */
+html[dir="rtl"] .hero h1 {
+    font-size: clamp(42px, 5.5vw, 72px);
+    line-height: 1.75;
+    margin-bottom: 16px;
+}
+
+/* تنظیم اندازه عنوان روی کارت‌های پروژه */
+html[dir="rtl"] .project-card h3 {
+    font-size: 24px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   HERO PERSIAN TILE PIECE & TEXT ALIGNMENT
+   ========================================================= */
+
+/* خاموش کردن ستاره ساده قبلی */
+.hero::after {
+    display: none !important;
+}
+
+/* محدود کردن عرض متن‌ها تا هیچ‌وقت روی کاشی نیفتند */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: min(560px, 58%);
+}
+
+/* تراز دقیق متن نارنجی دقیقاً زیر تیتر اصلی در هر دو زبان */
+html[dir="ltr"] .hero .persian-text {
+    text-align: left;
+}
+
+html[dir="rtl"] .hero .persian-text {
+    text-align: right;
+    font-family: var(--font-display);
+}
+
+/* قرارگیری کاشی در کنار صفحه (حدود سه‌چهارم داخل کادر) */
+.hero-tile {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: -135px;
+    left: auto;
+    width: clamp(360px, 38vw, 520px);
+    aspect-ratio: 1 / 1;
+    transform: translateY(-50%);
+    pointer-events: none;
+    filter: drop-shadow(0 18px 34px rgba(48, 47, 43, 0.16));
+}
+
+.hero-tile svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* انتقال کاشی به سمت چپ در حالت فارسی */
+html[dir="rtl"] .hero-tile {
+    right: auto;
+    left: -135px;
+}
+
+/* تنظیمات موبایل و صفحه‌های کوچک */
+@media (max-width: 768px) {
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero-tile {
+        width: 260px;
+        right: -115px;
+        left: auto;
+        opacity: 0.24;
+    }
+
+    html[dir="rtl"] .hero-tile {
+        right: auto;
+        left: -115px;
+    }
+}
+ /* قرار گرفتن تیتر فارسی در یک خط روی دسکتاپ */
+html[dir="rtl"] .hero-content {
+    max-width: min(780px, 65%);
+}
+
+html[dir="rtl"] .hero h1 {
+    max-width: none;
+    font-size: clamp(32px, 4.2vw, 60px);
+}
+
+@media (min-width: 960px) {
+    html[dir="rtl"] .hero h1 {
+        white-space: nowrap;
+    }
+}
+
+/* =========================================================
+   SUBTLE PERSIAN PATTERNS & DESIGNER LAPIS HEADER
+   ========================================================= */
+
+/* ۱. بافت گره‌چینی خیلی محو روی بخش زرشکی پروژه‌ها */
+.projects {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23F2E8D5' stroke-opacity='0.07' stroke-width='1'%3E%3Cpolygon points='28,12 52,12 68,28 68,52 52,68 28,68 12,52 12,28'/%3E%3Crect x='24' y='24' width='32' height='32'/%3E%3Cpolygon points='40,17 63,40 40,63 17,40'/%3E%3Cpath d='M40,0 L40,17 M40,63 L40,80 M0,40 L17,40 M63,40 L80,40 M0,0 L24,24 M80,0 L56,24 M0,80 L24,56 M80,80 L56,56'/%3E%3Cpath d='M0,12 L12,12 L12,0 M68,0 L68,12 L80,12 M80,68 L68,68 L68,80 M12,80 L12,68 L0,68'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 80px 80px;
+}
+
+/* ۲. بافت هندسی خیلی ملایم روی نوار مشخصات صفحه جزئیات پروژه */
+.project-facts {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23762B35' stroke-opacity='0.055' stroke-width='1'%3E%3Cpolygon points='36,6 66,36 36,66 6,36'/%3E%3Crect x='18' y='18' width='36' height='36'/%3E%3Ccircle cx='36' cy='36' r='5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 72px 72px;
+}
+
+/* ۳. نیم‌طرح هندسی خطی در سمت خالی بخش فیروزه‌ای (دسته‌بندی‌ها) */
+.categories h2,
+.category-list {
+    position: relative;
+    z-index: 2;
+}
+
+.categories-ornament {
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    right: -165px;
+    left: auto;
+    width: clamp(320px, 34vw, 440px);
+    aspect-ratio: 1 / 1;
+    transform: translateY(-50%);
+    pointer-events: none;
+    opacity: 0.9;
+}
+
+.categories-ornament svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* انتقال خودکار نیم‌طرح به سمت چپ در حالت فارسی */
+html[dir="rtl"] .categories-ornament {
+    right: auto;
+    left: -165px;
+}
+
+@media (max-width: 768px) {
+    .categories-ornament {
+        width: 240px;
+        right: -120px;
+        opacity: 0.35;
+    }
+
+    html[dir="rtl"] .categories-ornament {
+        right: auto;
+        left: -120px;
+    }
+}
+
+/* ۴. حاشیه هندسی ظریف روی لبه بالایی فوتر */
+.footer {
+    position: relative;
+    border-top: none;
+    padding-top: 34px;
+}
+
+.footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background-color: var(--charcoal);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='10' viewBox='0 0 24 10'%3E%3Cpath d='M0 5 L6 1 L12 5 L6 9 Z M12 5 L18 1 L24 5 L18 9 Z' fill='none' stroke='%23B49A52' stroke-opacity='0.65' stroke-width='1'/%3E%3Ccircle cx='6' cy='5' r='1.3' fill='%23176B70'/%3E%3Ccircle cx='18' cy='5' r='1.3' fill='%23C66A3D'/%3E%3C/svg%3E");
+    background-repeat: repeat-x;
+    background-position: center;
+    border-bottom: 1px solid rgba(216, 197, 165, 0.25);
+}
+
+/* ۵. هدر لاجوردی همراه با پترن سراسری ایرانی برای صفحه طراح شیت */
+.header.header-designer {
+    background-color: var(--lapis);
+    background-image:
+        linear-gradient(
+            to right,
+            rgba(38, 63, 112, 0.35),
+            rgba(23, 107, 112, 0.18),
+            rgba(38, 63, 112, 0.35)
+        ),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke-width='1'%3E%3Cpolygon points='22,10 42,10 54,22 54,42 42,54 22,54 10,42 10,22' stroke='%23B49A52' stroke-opacity='0.26'/%3E%3Crect x='19' y='19' width='26' height='26' stroke='%23F2E8D5' stroke-opacity='0.14'/%3E%3Cpolygon points='32,13 51,32 32,51 13,32' stroke='%23F2E8D5' stroke-opacity='0.18'/%3E%3Cpath d='M32,0 L32,13 M32,51 L32,64 M0,32 L13,32 M51,32 L64,32 M0,0 L19,19 M64,0 L45,19 M0,64 L19,45 M64,64 L45,45' stroke='%23B49A52' stroke-opacity='0.18'/%3E%3Ccircle cx='32' cy='32' r='4.5' fill='%23176B70' fill-opacity='0.45' stroke='%23B49A52' stroke-opacity='0.45'/%3E%3Ccircle cx='32' cy='32' r='1.5' fill='%23F2E8D5' fill-opacity='0.5'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: cover, 64px 64px;
+    border-bottom: 2px solid var(--gold);
+}
+
+.header.header-designer .logo {
+    color: var(--ivory);
+    text-shadow: 0 2px 8px rgba(15, 25, 45, 0.4);
+}
+
+.header.header-designer .navigation a {
+    color: rgba(242, 232, 213, 0.88);
+    text-shadow: 0 1px 4px rgba(15, 25, 45, 0.45);
+}
+
+.header.header-designer .navigation a:hover,
+.header.header-designer .navigation a.active-nav {
+    color: var(--gold);
+}
+
+.header.header-designer .language {
+    color: rgba(242, 232, 213, 0.65);
+}
+
+.header.header-designer .language span:hover {
+    color: var(--ivory);
+}
+
+.header.header-designer .language span.active-lang {
+    color: var(--gold);
+    font-weight: bold;
+}
