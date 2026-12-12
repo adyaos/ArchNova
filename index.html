@@ -245,6 +245,50 @@
 
         </section>
 
+                    <!-- Live Pinterest-Style Inspiration Feed -->
+        <section class="live-inspiration" id="inspiration">
+
+            <div class="live-header">
+                <div>
+                    <h2 id="liveInspirationHeading">Live Inspiration Feed</h2>
+                    <p id="liveInspirationSub">Real architectural photography streamed directly from open servers</p>
+                </div>
+
+                <form class="live-search-form" id="liveSearchForm">
+                    <input
+                        type="text"
+                        id="liveSearchInput"
+                        placeholder="Search live (e.g. Yazd, brick facade, floor plan)..."
+                    >
+                    <button type="submit" id="liveSearchBtn">Search</button>
+                </form>
+            </div>
+
+            <div class="live-tag-chips" id="liveTagChips"></div>
+
+            <p class="live-status-text" id="liveStatusText"></p>
+
+            <!-- Pinterest Masonry Grid -->
+            <div class="live-masonry-grid" id="liveFeedGrid"></div>
+
+            <div class="live-footer-actions">
+                <button type="button" id="liveLoadMoreBtn" class="live-load-more" style="display: none;">
+                    Load More Inspiration
+                </button>
+            </div>
+
+            <!-- Lightbox for Live Images -->
+            <div class="lightbox" id="liveLightbox" aria-hidden="true">
+                <button class="lightbox-close" id="liveLightboxClose" aria-label="Close">×</button>
+                <div class="live-lightbox-content">
+                    <img id="liveLightboxImg" src="" alt="">
+                    <p id="liveLightboxCaption"></p>
+                </div>
+            </div>
+
+        </section>
+
+
 
                 <!-- Architecture Categories -->
         <section class="categories" id="categories">
@@ -337,6 +381,8 @@
     <script src="js/data.js"></script>
     <script src="js/common.js"></script>
     <script src="js/explore.js"></script>
+    <script src="js/inspiration.js"></script>
+
 
 </body>
 </html>

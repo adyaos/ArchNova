@@ -112,6 +112,11 @@
                     <h4>Saved from Explore</h4>
                     <div id="pinnedProjectsList" class="mini-project-list"></div>
                 </div>
+                                <div class="saved-live-block" style="margin-top: 18px;">
+                    <h4 id="savedInspirationHeading" style="margin-bottom: 10px; color: var(--muted); font-size: 11px; text-transform: uppercase;">Saved from Inspiration</h4>
+                    <div id="pinnedInspirationList" class="mini-project-list"></div>
+                </div>
+
 
                 <div class="saved-projects-block">
                     <h4>Archive Quick Pick</h4>
@@ -121,9 +126,16 @@
 
             <!-- 4. Export Actions -->
             <section class="control-section export-actions">
+                <p class="autosave-status" id="autosaveStatus">✓ Auto-save active</p>
+
                 <button type="button" id="exportPdfBtn" class="designer-btn primary-btn">
                     Export / Print PDF
                 </button>
+
+                <button type="button" id="exportPngBtn" class="designer-btn secondary-btn png-btn">
+                    Download High-Res PNG
+                </button>
+
                 <button type="button" id="resetSheetBtn" class="designer-btn outline-btn">
                     Clear Sheet
                 </button>
