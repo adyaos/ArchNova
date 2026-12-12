@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -16,12 +15,12 @@
     <!-- Header -->
     <header class="header">
 
-        <a href="#" class="logo">ArchNova.</a>
+        <a href="index.html" class="logo">ArchNova.</a>
 
         <nav class="navigation">
-            <a href="#">Explore</a>
-            <a href="#">Categories</a>
-            <a href="#">Sheet Designer</a>
+            <a href="#explore">Explore</a>
+            <a href="#categories">Categories</a>
+            <a href="sheet-designer.html">Sheet Designer</a>
         </nav>
 
         <div class="language">
@@ -52,7 +51,7 @@
                 and bring your visions to life.
             </p>
 
-            <a href="#" class="explore-button">
+            <a href="#explore" class="explore-button">
                 Explore Projects →
             </a>
 
@@ -60,105 +59,103 @@
 
 
         <!-- Featured Projects -->
-        <section class="projects">
+        <section class="projects" id="explore">
 
-           
-    <div class="section-heading">
-        <h2>Featured Projects</h2>
-        <p>منتخبی از پروژه‌های معماری</p>
-    </div>
+            <div class="section-heading">
+                <h2>Featured Projects</h2>
+                <p>منتخبی از پروژه‌های معماری</p>
+            </div>
 
-    <div class="explore-toolbar">
+            <div class="explore-toolbar">
 
-        <div class="search-container">
-            <input
-                type="text"
-                id="searchInput"
-                placeholder="Search architectural projects..."
-            >
-        </div>
+                <div class="search-container">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search architectural projects..."
+                    >
+                </div>
 
-        <button class="filter-toggle" id="openFiltersBtn">
-            <span>Filters</span>
-            <span>☷</span>
-        </button>
+                <button class="filter-toggle" id="openFiltersBtn">
+                    <span>Filters</span>
+                    <span>☷</span>
+                </button>
 
-    </div>
+            </div>
 
-    <p class="results-count" id="resultsCount"></p>
+            <p class="results-count" id="resultsCount"></p>
 
-    <div class="filter-overlay" id="filterOverlay"></div>
+            <div class="filter-overlay" id="filterOverlay"></div>
 
-    <aside class="filter-panel" id="filterPanel">
+            <aside class="filter-panel" id="filterPanel">
 
-        <div class="filter-panel-header">
-            <h3>Filters</h3>
-            <button id="closeFiltersBtn" aria-label="Close filters">×</button>
-        </div>
+                <div class="filter-panel-header">
+                    <h3>Filters</h3>
+                    <button id="closeFiltersBtn" aria-label="Close filters">×</button>
+                </div>
 
-        <div class="filter-group">
-            <h4>Sort by</h4>
+                <div class="filter-group">
+                    <h4>Sort by</h4>
 
-            <select id="sortSelect">
-                <option value="newest">Newest First</option>
-                <option value="oldest">Oldest First</option>
-                <option value="alphabetical">Alphabetical</option>
-            </select>
-        </div>
+                    <select id="sortSelect">
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="alphabetical">Alphabetical</option>
+                    </select>
+                </div>
 
-    <div class="filter-group">
-        <h4>Project Category</h4>
+                <div class="filter-group">
+                    <h4>Project Category</h4>
 
-        <label>
-            <input type="radio" name="category" value="All" checked>
-            All Projects
-        </label>
+                    <label>
+                        <input type="radio" name="category" value="All" checked>
+                        All Projects
+                    </label>
 
-        <label>
-            <input type="radio" name="category" value="Residential">
-            Residential
-        </label>
+                    <label>
+                        <input type="radio" name="category" value="Residential">
+                        Residential
+                    </label>
 
-        <label>
-            <input type="radio" name="category" value="Public">
-            Public
-        </label>
+                    <label>
+                        <input type="radio" name="category" value="Public">
+                        Public
+                    </label>
 
-        <label>
-            <input type="radio" name="category" value="Cultural">
-            Cultural
-        </label>
+                    <label>
+                        <input type="radio" name="category" value="Cultural">
+                        Cultural
+                    </label>
 
-        <label>
-            <input type="radio" name="category" value="Landscape">
-            Landscape
-        </label>
-    </div>
+                    <label>
+                        <input type="radio" name="category" value="Landscape">
+                        Landscape
+                    </label>
+                </div>
 
-    <div class="filter-actions">
-        <button id="resetFiltersBtn">Reset</button>
-        <button id="applyFiltersBtn">Apply Filters</button>
-    </div>
+                <div class="filter-actions">
+                    <button id="resetFiltersBtn">Reset</button>
+                    <button id="applyFiltersBtn">Apply Filters</button>
+                </div>
 
-</aside>
+            </aside>
 
-            <!--project grid-->
+            <!-- Project Grid -->
             <div class="project-grid" id="projectGrid"></div>
-
 
         </section>
 
 
         <!-- Architecture Categories -->
-        <section class="categories">
+        <section class="categories" id="categories">
 
             <h2>Explore by Category</h2>
 
             <div class="category-list">
-                <article>Residential</article>
-                <article>Landscape</article>
-                <article>Interior Design</article>
-                <article>Urban Design</article>
+                <article data-category="Residential">Residential</article>
+                <article data-category="Public">Public</article>
+                <article data-category="Cultural">Cultural</article>
+                <article data-category="Landscape">Landscape</article>
             </div>
 
         </section>
@@ -170,41 +167,10 @@
     <footer class="footer">
         <p>ArchNova. — Designed for creative minds.</p>
     </footer>
+
     <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
     <script src="js/explore.js"></script>
-
-    <!-- Smooth Page Exit Script -->
-     <script>
-    document.addEventListener("DOMContentLoaded", function () {
-
-        document.querySelectorAll("a").forEach(function (link) {
-
-            link.addEventListener("click", function (event) {
-
-                const destination = link.getAttribute("href");
-
-                if (
-                    destination &&
-                    !destination.startsWith("#") &&
-                    !destination.startsWith("http") &&
-                    !link.hasAttribute("target")
-                ) {
-                    event.preventDefault();
-
-                    document.body.classList.add("page-exit");
-
-                    setTimeout(function () {
-                        window.location.href = destination;
-                    }, 300);
-                }
-
-            });
-
-        });
-
-    });
-</script>
-
 
 </body>
 </html>

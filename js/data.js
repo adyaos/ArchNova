@@ -1,4 +1,3 @@
-
 const projects = [
     {
         id: 1,
@@ -6,13 +5,13 @@ const projects = [
         category: "Residential",
         location: "Tehran, Iran",
         year: 2025,
-        description: "A contemporary residential project.",
-        architect: "",
-        area: "",
-        materials: [],
-        status: "",
+        description: "A contemporary residential project focused on natural daylight, minimalist geometry, and seamless indoor-outdoor living.",
+        architect: "Studio ArchNova",
+        area: "420 m²",
+        materials: ["Exposed Concrete", "Walnut Wood", "Low-E Glass"],
+        status: "Completed",
         mainImage: "images/modern_residence/main.jpg",
-        galleryImages: []        
+        galleryImages: []
     },
 
     {
@@ -21,11 +20,11 @@ const projects = [
         category: "Public",
         location: "Isfahan, Iran",
         year: 2024,
-        description: "A cultural space connecting architecture and public life.",
-        architect: "",
-        area: "",
-        materials: [],
-        status: "",
+        description: "A public cultural space connecting contemporary exhibition galleries with traditional Persian courtyard rhythms.",
+        architect: "Parto Architects",
+        area: "3,800 m²",
+        materials: ["Brick", "Travertine Stone", "Steel"],
+        status: "Under Construction",
         mainImage: "images/urban_museum/main.jpg",
         galleryImages: []
     },
@@ -36,11 +35,11 @@ const projects = [
         category: "Residential",
         location: "Shiraz, Iran",
         year: 2023,
-        description: "A residence inspired by Persian gardens.",
-        architect: "",
-        area: "",
-        materials: [],
-        status: "",
+        description: "A tranquil residence inspired by Persian gardens, organized around a central water axis and shaded verandas.",
+        architect: "Kavir Design Group",
+        area: "610 m²",
+        materials: ["Limestone", "Cedar Wood", "Handmade Tile"],
+        status: "Completed",
         mainImage: "images/garden_house/main.jpg",
         galleryImages: []
     },
@@ -51,7 +50,11 @@ const projects = [
         category: "Cultural",
         location: "Tabriz, Iran",
         year: 2025,
-        description: "A contemporary center for art and culture.",
+        description: "A contemporary center for art, workshops, and community gatherings with a sculpted brick facade.",
+        architect: "Azar Architecture Lab",
+        area: "2,450 m²",
+        materials: ["Red Brick", "Concrete", "Glass"],
+        status: "Concept Design",
         mainImage: "images/cultural_center/main.jpg",
         galleryImages: []
     },
@@ -62,11 +65,12 @@ const projects = [
         category: "Landscape",
         location: "Yazd, Iran",
         year: 2024,
-        description: "A landscape project inspired by desert architecture.",
+        description: "A desert landscape pavilion using passive cooling principles, rammed earth walls, and framed horizon views.",
+        architect: "Khesht Studio",
+        area: "180 m²",
+        materials: ["Rammed Earth", "Kahgel", "Timber"],
+        status: "Completed",
         mainImage: "images/desert_pavilion/main.jpg",
         galleryImages: []
-    },
+    }
 ];
-    console.log(projects);
-    console.log(projects[0].title);
-    console.log(projects.length);
