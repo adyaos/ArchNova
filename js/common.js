@@ -370,32 +370,3 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
-
-// ۳. انیمیشن نرم هنگام رفتن از یک صفحه به صفحه دیگر
-document.addEventListener("click", function (event) {
-    const link = event.target.closest("a");
-    if (!link) return;
-
-    const destination = link.getAttribute("href");
-    const isNewTabClick = event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
-
-    if (
-        !isNewTabClick &&
-        destination &&
-        !destination.startsWith("#") &&
-        !destination.startsWith("http") &&
-        !link.hasAttribute("target")
-    ) {
-        event.preventDefault();
-        document.body.classList.add("page-exit");
-
-        setTimeout(function () {
-            window.location.href = destination;
-        }, 280);
-    }
-});
-
-// رفع مشکل صفحه سفید هنگام زدن دکمه بازگشت (Back) مرورگر
-window.addEventListener("pageshow", function () {
-    document.body.classList.remove("page-exit");
-});

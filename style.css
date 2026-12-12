@@ -2326,3 +2326,8 @@ html[dir="rtl"] .pin-save-btn {
     border-radius: 4px;
     background-color: var(--surface);
 }
+/* حذف کامل مشکل صفحه سفید هنگام زدن دکمه Back مرورگر */
+body.page-exit {
+    opacity: 1 !important;
+    transform: none !important;
+}
