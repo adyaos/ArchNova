@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,14 +12,15 @@
 
 <body>
 
+    <!-- Header -->
     <header class="header">
 
         <a href="index.html" class="logo">ArchNova.</a>
 
         <nav class="navigation">
-            <a href="index.html">Explore</a>
-            <a href="index.html">Categories</a>
-            <a href="#">Sheet Designer</a>
+            <a href="index.html#explore">Explore</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="sheet-designer.html">Sheet Designer</a>
         </nav>
 
         <div class="language">
@@ -29,47 +29,19 @@
 
     </header>
 
+    <!-- Main Content -->
     <main id="projectDetails">
-
-        <!-- Project information will appear here -->
-
+        <!-- اطلاعات پروژه به صورت خودکار اینجا نمایش داده می‌شود -->
     </main>
 
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ArchNova. — Designed for creative minds.</p>
+    </footer>
+
     <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
     <script src="js/project.js"></script>
-
-    <!-- Smooth Page Exit Script -->
-     <script>
-    document.addEventListener("DOMContentLoaded", function () {
-
-        document.querySelectorAll("a").forEach(function (link) {
-
-            link.addEventListener("click", function (event) {
-
-                const destination = link.getAttribute("href");
-
-                if (
-                    destination &&
-                    !destination.startsWith("#") &&
-                    !destination.startsWith("http") &&
-                    !link.hasAttribute("target")
-                ) {
-                    event.preventDefault();
-
-                    document.body.classList.add("page-exit");
-
-                    setTimeout(function () {
-                        window.location.href = destination;
-                    }, 300);
-                }
-
-            });
-
-        });
-
-    });
-</script>
-
 
 </body>
 </html>

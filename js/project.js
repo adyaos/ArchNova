@@ -1,33 +1,42 @@
-
-// Get the project ID from the URL
+// گرفتن شماره پروژه از آدرس صفحه
 const params = new URLSearchParams(window.location.search);
 const projectId = Number(params.get("id"));
 
-// Find the selected project
+// پیدا کردن پروژه از داخل فایل data.js
 const selectedProject = projects.find(function (project) {
     return project.id === projectId;
 });
 
-// Get the HTML container
 const projectDetails = document.querySelector("#projectDetails");
 
-// Display the selected project
 if (selectedProject) {
+    // تغییر عنوان تب مرورگر به اسم پروژه
+    document.title = `${selectedProject.title} | ArchNova`;
+
+    const materialsText =
+        selectedProject.materials && selectedProject.materials.length > 0
+            ? selectedProject.materials.join(", ")
+            : "—";
+
+    const isPinned =
+        typeof ArchNovaStore !== "undefined" &&
+        ArchNovaStore.isPinned(selectedProject.id);
 
     projectDetails.innerHTML = `
-        <section class="project-detail">
+        <article class="project-detail">
 
             <div class="project-detail-hero">
                 <img
                     src="${selectedProject.mainImage}"
                     alt="${selectedProject.title}"
                     class="project-detail-main-image"
+                    onerror="this.style.display='none'"
                 >
 
                 <div class="project-detail-overlay">
-                    <p>${selectedProject.category}</p>
+                    <p class="detail-category">${selectedProject.category} · ${selectedProject.year}</p>
                     <h1>${selectedProject.title}</h1>
-                    <span>${selectedProject.location}</span>
+                    <span class="detail-location">${selectedProject.location}</span>
                 </div>
             </div>
 
@@ -45,7 +54,7 @@ if (selectedProject) {
 
                 <div class="fact-item">
                     <span>MATERIALS</span>
-                    <h3>${selectedProject.materials?.join(", ") || "—"}</h3>
+                    <h3>${materialsText}</h3>
                 </div>
 
                 <div class="fact-item">
@@ -54,40 +63,110 @@ if (selectedProject) {
                 </div>
 
             </section>
-            ${
-                selectedProject.galleryImages &&
-                selectedProject.galleryImages.length > 0
-                ? `
-                    <section class="project-gallery">
-                        <h2>Project Gallery</h2>
 
-                        <div class="gallery-grid">
-                            ${selectedProject.galleryImages.map(function (image) {
-                                return `
-                                    <img
-                                        src="${image}"
-                                        alt="${selectedProject.title}"
-                                    >
-                                `;
-                            }).join("")}
-                        </div>
-                    </section>
-                `
-                : ""
+            <section class="project-body">
+
+                <div class="project-description">
+                    <h2>Architectural Concept</h2>
+                    <p>${selectedProject.description || "Project description coming soon."}</p>
+                </div>
+
+                <aside class="project-actions-box">
+                    <h3>Presentation Board</h3>
+                    <p>Save this project to use its image and specs inside the Sheet Designer.</p>
+                    <button
+                        type="button"
+                        id="pinBoardBtn"
+                        class="pin-board-btn ${isPinned ? "pinned" : ""}"
+                    >
+                        ${isPinned ? "✓ Saved to Sheet Designer" : "+ Add to Sheet Designer"}
+                    </button>
+                </aside>
+
+            </section>
+
+            ${
+                selectedProject.galleryImages && selectedProject.galleryImages.length > 0
+                    ? `
+                        <section class="project-gallery">
+                            <h2>Project Gallery</h2>
+                            <div class="gallery-grid">
+                                ${selectedProject.galleryImages
+                                    .map(function (image, idx) {
+                                        return `
+                                            <img
+                                                src="${image}"
+                                                alt="${selectedProject.title} — view ${idx + 1}"
+                                                class="gallery-thumb"
+                                            >
+                                        `;
+                                    })
+                                    .join("")}
+                            </div>
+                        </section>
+                    `
+                    : ""
             }
 
-            <a href="index.html" class="back-to-explore">
-                ← Back to Explore
-            </a>
+            <div class="detail-footer-nav">
+                <a href="index.html#explore" class="back-to-explore">
+                    ← Back to Explore
+                </a>
+            </div>
 
-        </section>
+        </article>
+
+        <!-- پنجره بزرگ‌نمایی عکس‌های گالری -->
+        <div class="lightbox" id="lightbox" aria-hidden="true">
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+            <img id="lightboxImg" src="" alt="">
+        </div>
     `;
+
+    // فعال کردن دکمه ذخیره برای Sheet Designer
+    const pinBtn = document.querySelector("#pinBoardBtn");
+    if (pinBtn && typeof ArchNovaStore !== "undefined") {
+        pinBtn.addEventListener("click", function () {
+            const nowPinned = ArchNovaStore.togglePin(selectedProject.id);
+            pinBtn.classList.toggle("pinned", nowPinned);
+            pinBtn.textContent = nowPinned
+                ? "✓ Saved to Sheet Designer"
+                : "+ Add to Sheet Designer";
+        });
+    }
+
+    // فعال کردن بزرگ‌نمایی گالری
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImg = document.querySelector("#lightboxImg");
+    const lightboxClose = document.querySelector("#lightboxClose");
+
+    document.querySelectorAll(".gallery-thumb").forEach(function (img) {
+        img.addEventListener("click", function () {
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lightbox.classList.add("open");
+            lightbox.setAttribute("aria-hidden", "false");
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+    }
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) closeLightbox();
+    });
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") closeLightbox();
+    });
 
 } else {
-
     projectDetails.innerHTML = `
-        <h1>Project Not Found</h1>
-        <a href="index.html">Back to Explore</a>
+        <section class="not-found-state">
+            <h1>Project Not Found</h1>
+            <a href="index.html" class="back-to-explore">← Back to Explore</a>
+        </section>
     `;
-
 }

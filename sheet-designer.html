@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sheet Designer | ArchNova</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+
+        <a href="index.html" class="logo">ArchNova.</a>
+
+        <nav class="navigation">
+            <a href="index.html#explore">Explore</a>
+            <a href="index.html#categories">Categories</a>
+            <a href="sheet-designer.html" class="active-nav">Sheet Designer</a>
+        </nav>
+
+        <div class="language">
+            <span>EN</span> / <span>FA</span>
+        </div>
+
+    </header>
+
+    <!-- Main Designer Workspace -->
+    <main class="designer-workspace">
+
+        <!-- Sidebar Controls -->
+        <aside class="designer-sidebar">
+
+            <div class="sidebar-header">
+                <h2>Sheet Designer</h2>
+                <p>ابزار چیدمان شیت ارائه معماری</p>
+            </div>
+
+            <!-- 1. Layout & Paper Settings -->
+            <section class="control-section">
+                <h3>1. Layout & Paper</h3>
+
+                <label class="control-label" for="layoutSelect">Grid Template</label>
+                <select id="layoutSelect" class="control-input">
+                    <option value="editorial">Editorial (1 Hero + 2 Details)</option>
+                    <option value="grid">Classic Grid (4 Equal Frames)</option>
+                    <option value="showcase">Vertical Showcase (1 Tall + 2 Stacked)</option>
+                    <option value="duo">Minimalist Duo (2 Large Frames)</option>
+                </select>
+
+                <div class="control-row">
+                    <div>
+                        <label class="control-label" for="orientationSelect">Orientation</label>
+                        <select id="orientationSelect" class="control-input">
+                            <option value="landscape">Landscape (A3)</option>
+                            <option value="portrait">Portrait (A3)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="control-label" for="themeSelect">Paper Tone</label>
+                        <select id="themeSelect" class="control-input">
+                            <option value="ivory">ArchNova Ivory</option>
+                            <option value="white">Studio White</option>
+                            <option value="dark">Dark Charcoal</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. Architectural Title Block -->
+            <section class="control-section">
+                <h3>2. Title Block (کارتوش)</h3>
+
+                <label class="control-label" for="sheetTitleInput">Project Title</label>
+                <input type="text" id="sheetTitleInput" class="control-input" value="Modern Residence">
+
+                <div class="control-row">
+                    <div>
+                        <label class="control-label" for="sheetAuthorInput">Architect / Student</label>
+                        <input type="text" id="sheetAuthorInput" class="control-input" value="Studio ArchNova">
+                    </div>
+
+                    <div>
+                        <label class="control-label" for="sheetScaleInput">Scale</label>
+                        <input type="text" id="sheetScaleInput" class="control-input" value="1 : 100">
+                    </div>
+                </div>
+
+                <label class="control-label" for="sheetLocationInput">Location & Year</label>
+                <input type="text" id="sheetLocationInput" class="control-input" value="Tehran, Iran · 2025">
+
+                <label class="control-label" for="sheetConceptInput">Concept Note</label>
+                <textarea id="sheetConceptInput" class="control-input control-textarea" rows="3">A contemporary architectural study exploring natural daylight, tectonic clarity, and spatial sequence.</textarea>
+            </section>
+
+            <!-- 3. Images & Saved Projects -->
+            <section class="control-section">
+                <h3>3. Add Images to Selected Frame</h3>
+                <p class="helper-note" id="selectedFrameIndicator">Active Frame: #1 (click any frame on the sheet)</p>
+
+                <input type="file" id="imageUploadInput" accept="image/*" hidden>
+                <button type="button" id="uploadImageBtn" class="designer-btn secondary-btn">
+                    + Upload Render / Plan from PC
+                </button>
+
+                <div class="saved-projects-block">
+                    <h4>Saved from Explore</h4>
+                    <div id="pinnedProjectsList" class="mini-project-list"></div>
+                </div>
+
+                <div class="saved-projects-block">
+                    <h4>Archive Quick Pick</h4>
+                    <div id="archiveProjectsList" class="mini-project-list"></div>
+                </div>
+            </section>
+
+            <!-- 4. Export Actions -->
+            <section class="control-section export-actions">
+                <button type="button" id="exportPdfBtn" class="designer-btn primary-btn">
+                    Export / Print PDF
+                </button>
+                <button type="button" id="resetSheetBtn" class="designer-btn outline-btn">
+                    Clear Sheet
+                </button>
+            </section>
+
+        </aside>
+
+        <!-- Live Sheet Preview Canvas -->
+        <section class="designer-stage">
+            <p class="stage-hint">
+                Click any frame to select it, then upload an image or pick a project from the left panel. You can also click frame captions directly to edit them.
+            </p>
+
+            <div class="sheet-canvas landscape theme-ivory" id="sheetCanvas">
+
+                <!-- Top Architectural Header -->
+                <header class="sheet-header">
+                    <div class="sheet-title-group">
+                        <span class="sheet-kicker">ARCHNOVA PRESENTATION BOARD</span>
+                        <h1 id="previewTitle">Modern Residence</h1>
+                    </div>
+                    <div class="sheet-meta-group">
+                        <div>
+                            <span class="meta-label">ARCHITECT</span>
+                            <strong id="previewAuthor">Studio ArchNova</strong>
+                        </div>
+                        <div>
+                            <span class="meta-label">LOCATION</span>
+                            <strong id="previewLocation">Tehran, Iran · 2025</strong>
+                        </div>
+                        <div>
+                            <span class="meta-label">SCALE</span>
+                            <strong id="previewScale">1 : 100</strong>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Dynamic Image Slots -->
+                <div class="sheet-slots layout-editorial" id="sheetSlots">
+                    <!-- فریم‌های عکس اینجا ساخته می‌شوند -->
+                </div>
+
+                <!-- Bottom Concept Bar -->
+                <footer class="sheet-footer">
+                    <div class="sheet-concept">
+                        <span class="meta-label">CONCEPT STATEMENT</span>
+                        <p id="previewConcept">A contemporary architectural study exploring natural daylight, tectonic clarity, and spatial sequence.</p>
+                    </div>
+                    <div class="sheet-stamp">
+                        <span>ARCHNOVA.</span>
+                    </div>
+                </footer>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>ArchNova. — Designed for creative minds.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/sheet-designer.js"></script>
+
+</body>
+</html>
