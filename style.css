@@ -2331,3 +2331,53 @@ body.page-exit {
     opacity: 1 !important;
     transform: none !important;
 }
+/* =========================================================
+   NAVBAR SAVED ITEMS COUNTER BADGE
+   ========================================================= */
+
+.navigation a {
+    display: inline-flex;
+    align-items: center;
+}
+
+.nav-badge {
+    min-width: 19px;
+    height: 19px;
+    padding: 0 5px;
+    margin-inline-start: 6px;
+    border-radius: 999px;
+    background-color: var(--crimson);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 11px;
+    font-weight: bold;
+    line-height: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+html[dir="rtl"] .nav-badge {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+}
+
+/* رنگ طلایی شمارنده روی هدر آبی لاجوردی طراح شیت */
+.header.header-designer .nav-badge {
+    background-color: var(--gold);
+    color: var(--charcoal);
+}
+
+@keyframes badgePop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.28);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.nav-badge.badge-pop {
+    animation: badgePop 0.28s ease;
+}

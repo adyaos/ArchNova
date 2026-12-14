@@ -370,3 +370,124 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 });
+
+// =========================================================
+// POLISH PACK: FAVICON, INSPIRATION NAV LINK & SAVED BADGE
+// =========================================================
+
+(function initArchNovaPolish() {
+    const isFaPage = document.documentElement.dir === "rtl";
+
+    // ۱. ساخت آیکون اختصاصی تب مرورگر (کاشی شمسه ایرانی)
+    const faviconSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+            <polygon points="32,2 41,11 53,11 53,23 62,32 53,41 53,53 41,53 32,62 23,53 11,53 11,41 2,32 11,23 11,11 23,11" fill="#263F70" stroke="#B49A52" stroke-width="3.5"/>
+            <circle cx="32" cy="32" r="15" fill="#176B70" stroke="#F2E8D5" stroke-width="2.5"/>
+            <polygon points="32,21 37,27 43,32 37,37 32,43 27,37 21,32 27,27" fill="#762B35"/>
+            <circle cx="32" cy="32" r="3.8" fill="#B49A52"/>
+        </svg>
+    `.trim();
+
+    let faviconEl = document.querySelector('link[rel="icon"]');
+    if (!faviconEl) {
+        faviconEl = document.createElement("link");
+        faviconEl.rel = "icon";
+        document.head.appendChild(faviconEl);
+    }
+    faviconEl.type = "image/svg+xml";
+    faviconEl.href = "data:image/svg+xml," + encodeURIComponent(faviconSvg);
+
+    // ۲. اضافه کردن لینک «گالری الهام» به منوی بالای همه صفحات
+    const nav = document.querySelector(".navigation");
+    const designerLink = nav ? nav.querySelector('a[href*="sheet-designer.html"]') : null;
+
+    if (nav && designerLink && !nav.querySelector('a[href*="#inspiration"]')) {
+        const isHomePage = Boolean(document.querySelector("#inspiration"));
+        const inspLink = document.createElement("a");
+        inspLink.href = isHomePage ? "#inspiration" : "index.html#inspiration";
+        inspLink.textContent = isFaPage ? "گالری الهام" : "Inspiration";
+        nav.insertBefore(inspLink, designerLink);
+    }
+
+    // ۳. ساخت و به‌روزرسانی زنده شمارنده آیتم‌های ذخیره‌شده کنار «طراح شیت»
+    if (!designerLink) return;
+
+    let badge = designerLink.querySelector(".nav-badge");
+    if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "nav-badge";
+        badge.style.display = "none";
+        designerLink.appendChild(badge);
+    }
+
+    let lastTotal = -1;
+
+    function getTotalSavedCount() {
+        let projectsCount = 0;
+        if (
+            typeof ArchNovaStore !== "undefined" &&
+            typeof ArchNovaStore.getPinnedIds === "function"
+        ) {
+            projectsCount = ArchNovaStore.getPinnedIds().length;
+        }
+
+        let liveCount = 0;
+        try {
+            const liveSaved = JSON.parse(
+                localStorage.getItem("archnova_pinned_live_images") || "[]"
+            );
+            liveCount = Array.isArray(liveSaved) ? liveSaved.length : 0;
+        } catch {
+            liveCount = 0;
+        }
+
+        return projectsCount + liveCount;
+    }
+
+    function updateSavedBadge(animate) {
+        const total = getTotalSavedCount();
+
+        if (total > 0) {
+            badge.textContent = isFaPage ? total.toLocaleString("fa-IR") : String(total);
+            badge.style.display = "inline-flex";
+
+            if (animate && total !== lastTotal) {
+                badge.classList.remove("badge-pop");
+                void badge.offsetWidth;
+                badge.classList.add("badge-pop");
+            }
+        } else {
+            badge.style.display = "none";
+        }
+
+        lastTotal = total;
+    }
+
+    // اجرای اولیه و هماهنگ‌سازی خودکار با هر کلیک روی دکمه‌های ذخیره یا حذف
+    updateSavedBadge(false);
+
+    document.addEventListener(
+        "click",
+        function (event) {
+            if (
+                event.target.closest(
+                    ".pin-save-btn, .pin-board-btn, .saved-live-block .mini-btn"
+                )
+            ) {
+                setTimeout(function () {
+                    updateSavedBadge(true);
+                }, 25);
+            }
+        },
+        true
+    );
+
+    window.addEventListener("storage", function () {
+        updateSavedBadge(false);
+    });
+
+    window.addEventListener("pageshow", function () {
+        updateSavedBadge(false);
+    });
+})();
+
