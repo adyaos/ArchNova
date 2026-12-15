@@ -6,6 +6,14 @@ const layoutSelect = document.querySelector("#layoutSelect");
 const orientationSelect = document.querySelector("#orientationSelect");
 const themeSelect = document.querySelector("#themeSelect");
 
+const accentSwatches = document.querySelectorAll(".accent-swatch");
+const toggleNorthArrow = document.querySelector("#toggleNorthArrow");
+const toggleScaleBar = document.querySelector("#toggleScaleBar");
+const sheetNorthArrow = document.querySelector("#sheetNorthArrow");
+const sheetScaleBar = document.querySelector("#sheetScaleBar");
+const scaleMidLabel = document.querySelector("#scaleMidLabel");
+const scaleMaxLabel = document.querySelector("#scaleMaxLabel");
+
 const sheetTitleInput = document.querySelector("#sheetTitleInput");
 const sheetAuthorInput = document.querySelector("#sheetAuthorInput");
 const sheetScaleInput = document.querySelector("#sheetScaleInput");
@@ -27,6 +35,7 @@ const savedInspirationHeading = document.querySelector("#savedInspirationHeading
 const archiveProjectsList = document.querySelector("#archiveProjectsList");
 
 const autosaveStatus = document.querySelector("#autosaveStatus");
+const previewModeBtn = document.querySelector("#previewModeBtn");
 const exportPdfBtn = document.querySelector("#exportPdfBtn");
 const exportPngBtn = document.querySelector("#exportPngBtn");
 const resetSheetBtn = document.querySelector("#resetSheetBtn");
@@ -40,9 +49,21 @@ if (isFa) {
     if (exportPngBtn) exportPngBtn.textContent = "دانلود عکس باکیفیت PNG";
     if (autosaveStatus) autosaveStatus.textContent = "✓ ذخیره خودکار فعال است";
     if (savedInspirationHeading) savedInspirationHeading.textContent = "ذخیره‌شده از گالری الهام";
+    if (previewModeBtn) previewModeBtn.textContent = "پیش‌نمایش تمام‌صفحه";
+
+    const accentLabel = document.querySelector("#accentColorLabel");
+    const symbolsLabel = document.querySelector("#archSymbolsLabel");
+    const northLabel = document.querySelector("#northArrowLabel");
+    const scaleLabel = document.querySelector("#scaleBarLabel");
+
+    if (accentLabel) accentLabel.textContent = "رنگ خط کارتوش و مهر";
+    if (symbolsLabel) symbolsLabel.textContent = "علائم معماری روی شیت";
+    if (northLabel) northLabel.textContent = "فلش جهت شمال";
+    if (scaleLabel) scaleLabel.textContent = "مقیاس خطی";
 }
 
 let selectedSlotIndex = 0;
+let activeAccent = "#762B35";
 
 const defaultCaptions = isFa
     ? [
@@ -66,6 +87,71 @@ let slotsData = defaultCaptions.map(function (caption) {
     };
 });
 
+// تبدیل اعداد فارسی/عربی به انگلیسی برای محاسبه دقیق مقیاس خطی
+function normalizeDigits(str) {
+    return String(str || "")
+        .replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d))
+        .replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+}
+
+function getScaleBarValues(scaleText) {
+    const normalized = normalizeDigits(scaleText);
+    const colonMatch = normalized.match(/:\s*(\d+(?:\.\d+)?)/);
+    const fallbackMatch = normalized.match(/(\d+(?:\.\d+)?)/);
+    const denom = colonMatch
+        ? parseFloat(colonMatch[1])
+        : fallbackMatch
+          ? parseFloat(fallbackMatch[1])
+          : 100;
+
+    if (!denom || denom <= 0 || !isFinite(denom)) {
+        return { mid: "2.5", max: "5m" };
+    }
+
+    // برای یک مقیاس ۵ سانتی‌متری روی کاغذ: طول واقعی = مقیاس / ۲۰ متر
+    const maxMeters = Math.round((denom / 20) * 100) / 100;
+    const midMeters = Math.round((maxMeters / 2) * 100) / 100;
+
+    return {
+        mid: String(midMeters),
+        max: `${maxMeters}m`
+    };
+}
+
+function getEffectiveAccentColor() {
+    if (themeSelect.value === "dark" && activeAccent.toLowerCase() === "#302f2b") {
+        return "#D8C5A5";
+    }
+    return activeAccent;
+}
+
+function applyAccentColor() {
+    const color = getEffectiveAccentColor();
+    sheetCanvas.style.setProperty("--sheet-accent", color);
+
+    accentSwatches.forEach(function (btn) {
+        const isMatch =
+            (btn.getAttribute("data-color") || "").toLowerCase() === activeAccent.toLowerCase();
+        btn.classList.toggle("active", isMatch);
+    });
+}
+
+function syncArchSymbols() {
+    const showNorth = toggleNorthArrow ? toggleNorthArrow.checked : false;
+    const showScale = toggleScaleBar ? toggleScaleBar.checked : false;
+
+    if (sheetNorthArrow) {
+        sheetNorthArrow.style.display = showNorth ? "flex" : "none";
+    }
+    if (sheetScaleBar) {
+        sheetScaleBar.style.display = showScale ? "flex" : "none";
+    }
+
+    const scaleValues = getScaleBarValues(sheetScaleInput.value);
+    if (scaleMidLabel) scaleMidLabel.textContent = scaleValues.mid;
+    if (scaleMaxLabel) scaleMaxLabel.textContent = scaleValues.max;
+}
+
 // ذخیره خودکار تنظیمات و شیت در حافظه مرورگر
 let saveNoticeTimer = null;
 
@@ -74,6 +160,9 @@ function saveDraft() {
         layout: layoutSelect.value,
         orientation: orientationSelect.value,
         theme: themeSelect.value,
+        accent: activeAccent,
+        showNorth: toggleNorthArrow ? toggleNorthArrow.checked : true,
+        showScale: toggleScaleBar ? toggleScaleBar.checked : true,
         title: sheetTitleInput.value,
         author: sheetAuthorInput.value,
         scale: sheetScaleInput.value,
@@ -126,6 +215,13 @@ function loadDraft() {
         if (draft.layout) layoutSelect.value = draft.layout;
         if (draft.orientation) orientationSelect.value = draft.orientation;
         if (draft.theme) themeSelect.value = draft.theme;
+        if (typeof draft.accent === "string") activeAccent = draft.accent;
+        if (toggleNorthArrow && typeof draft.showNorth === "boolean") {
+            toggleNorthArrow.checked = draft.showNorth;
+        }
+        if (toggleScaleBar && typeof draft.showScale === "boolean") {
+            toggleScaleBar.checked = draft.showScale;
+        }
 
         if (typeof draft.title === "string") sheetTitleInput.value = draft.title;
         if (typeof draft.author === "string") sheetAuthorInput.value = draft.author;
@@ -150,6 +246,7 @@ function loadDraft() {
 function applyCanvasClasses() {
     sheetCanvas.classList.remove("landscape", "portrait", "theme-ivory", "theme-white", "theme-dark");
     sheetCanvas.classList.add(orientationSelect.value, `theme-${themeSelect.value}`);
+    applyAccentColor();
 }
 
 function getVisibleSlotCount(layout) {
@@ -220,7 +317,6 @@ function renderSlots() {
         })
         .join("");
 
-    // قرار دادن ایمن متن کپشن‌ها
     document.querySelectorAll(".slot-caption").forEach(function (captionEl) {
         const idx = Number(captionEl.getAttribute("data-caption"));
         captionEl.textContent = slotsData[idx].caption;
@@ -240,6 +336,7 @@ function attachSlotEvents() {
     document.querySelectorAll(".sheet-slot").forEach(function (slotEl) {
         slotEl.addEventListener("click", function (event) {
             if (
+                document.body.classList.contains("sheet-preview-mode") ||
                 event.target.closest(".slot-controls") ||
                 event.target.closest(".slot-caption")
             ) {
@@ -257,7 +354,11 @@ function attachSlotEvents() {
         });
 
         slotEl.addEventListener("dblclick", function (event) {
-            if (event.target.closest(".slot-caption") || event.target.closest(".slot-controls")) {
+            if (
+                document.body.classList.contains("sheet-preview-mode") ||
+                event.target.closest(".slot-caption") ||
+                event.target.closest(".slot-controls")
+            ) {
                 return;
             }
             selectedSlotIndex = Number(slotEl.getAttribute("data-index"));
@@ -295,7 +396,7 @@ function attachSlotEvents() {
     });
 }
 
-// آپدیت زنده کارتوش معماری
+// آپدیت زنده کارتوش و مقیاس خطی
 function syncTitleBlock(shouldSave) {
     previewTitle.textContent = sheetTitleInput.value.trim() || (isFa ? "پروژه بدون عنوان" : "Untitled Project");
     previewAuthor.textContent = sheetAuthorInput.value.trim() || "—";
@@ -303,6 +404,7 @@ function syncTitleBlock(shouldSave) {
     previewLocation.textContent = sheetLocationInput.value.trim() || "—";
     previewConcept.textContent = sheetConceptInput.value.trim() || "";
 
+    syncArchSymbols();
     if (shouldSave) saveDraft();
 }
 
@@ -331,6 +433,68 @@ orientationSelect.addEventListener("change", function () {
 themeSelect.addEventListener("change", function () {
     applyCanvasClasses();
     saveDraft();
+});
+
+accentSwatches.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+        activeAccent = btn.getAttribute("data-color") || "#762B35";
+        applyAccentColor();
+        saveDraft();
+    });
+});
+
+if (toggleNorthArrow) {
+    toggleNorthArrow.addEventListener("change", function () {
+        syncArchSymbols();
+        saveDraft();
+    });
+}
+
+if (toggleScaleBar) {
+    toggleScaleBar.addEventListener("change", function () {
+        syncArchSymbols();
+        saveDraft();
+    });
+}
+
+// حالت پیش‌نمایش تمام‌صفحه
+const previewFloatingBar = document.createElement("div");
+previewFloatingBar.className = "preview-floating-bar";
+previewFloatingBar.innerHTML = `
+    <button type="button" id="exitPreviewBtn" class="preview-bar-btn exit-btn">
+        ${isFa ? "✕ خروج از پیش‌نمایش (Esc)" : "✕ Exit Preview (Esc)"}
+    </button>
+    <button type="button" id="previewPrintBtn" class="preview-bar-btn print-btn">
+        ${isFa ? "خروجی / چاپ PDF" : "Export / Print PDF"}
+    </button>
+`;
+document.body.appendChild(previewFloatingBar);
+
+function setPreviewMode(enabled) {
+    document.body.classList.toggle("sheet-preview-mode", enabled);
+    if (enabled) {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+}
+
+if (previewModeBtn) {
+    previewModeBtn.addEventListener("click", function () {
+        setPreviewMode(true);
+    });
+}
+
+previewFloatingBar.querySelector("#exitPreviewBtn").addEventListener("click", function () {
+    setPreviewMode(false);
+});
+
+previewFloatingBar.querySelector("#previewPrintBtn").addEventListener("click", function () {
+    window.print();
+});
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && document.body.classList.contains("sheet-preview-mode")) {
+        setPreviewMode(false);
+    }
 });
 
 // آپلود عکس از کامپیوتر
@@ -523,7 +687,7 @@ function renderSidebarProjects() {
 }
 
 // =========================================================
-// خروجی مستقیم عکس باکیفیت PNG
+// خروجی مستقیم عکس باکیفیت PNG (شامل فلش شمال، مقیاس خطی و رنگ کارتوش)
 // =========================================================
 
 function loadImageElement(src) {
@@ -595,6 +759,83 @@ function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
     }
 }
 
+function drawNorthArrowOnCanvas(ctx, cx, cy, textColor, accentColor) {
+    ctx.save();
+    ctx.direction = "ltr";
+    ctx.textAlign = "center";
+
+    // حرف N بالای قطب‌نما
+    ctx.fillStyle = textColor;
+    ctx.font = "bold 16px Arial, sans-serif";
+    ctx.fillText("N", cx, cy - 28);
+
+    // دایره ظریف دور فلش
+    ctx.strokeStyle = textColor;
+    ctx.globalAlpha = 0.55;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.arc(cx, cy + 4, 22, 0, Math.PI * 2);
+    ctx.stroke();
+
+    ctx.globalAlpha = 1;
+
+    // نیمه پرشده فلش (با رنگ انتخابی کارتوش)
+    ctx.fillStyle = accentColor;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 18);
+    ctx.lineTo(cx, cy + 4);
+    ctx.lineTo(cx - 10, cy + 13);
+    ctx.closePath();
+    ctx.fill();
+
+    // نیمه خطی فلش
+    ctx.strokeStyle = textColor;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - 18);
+    ctx.lineTo(cx + 10, cy + 13);
+    ctx.lineTo(cx, cy + 4);
+    ctx.closePath();
+    ctx.stroke();
+
+    ctx.restore();
+}
+
+function drawScaleBarOnCanvas(ctx, x, y, width, textColor, mutedColor, scaleText) {
+    const vals = getScaleBarValues(scaleText);
+    const barH = 10;
+    const segW = width / 4;
+
+    ctx.save();
+    ctx.direction = "ltr";
+
+    for (let i = 0; i < 4; i++) {
+        const sx = x + i * segW;
+        if (i % 2 === 0) {
+            ctx.fillStyle = textColor;
+            ctx.fillRect(sx, y, segW, barH);
+        } else {
+            ctx.strokeStyle = textColor;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(sx, y, segW, barH);
+        }
+    }
+
+    ctx.fillStyle = mutedColor;
+    ctx.font = "bold 15px Arial, sans-serif";
+
+    ctx.textAlign = "left";
+    ctx.fillText("0", x, y + 29);
+
+    ctx.textAlign = "center";
+    ctx.fillText(vals.mid, x + width / 2, y + 29);
+
+    ctx.textAlign = "right";
+    ctx.fillText(vals.max, x + width, y + 29);
+
+    ctx.restore();
+}
+
 async function exportSheetAsPng() {
     const originalBtnText = exportPngBtn.textContent;
     exportPngBtn.textContent = isFa ? "در حال ساخت PNG..." : "Generating PNG...";
@@ -610,36 +851,38 @@ async function exportSheetAsPng() {
         canvas.height = H;
         const ctx = canvas.getContext("2d");
 
+        const effectiveAccent = getEffectiveAccentColor();
+
         const palettes = {
             ivory: {
                 bg: "#F2E8D5",
                 text: "#302F2B",
                 muted: "#796F60",
                 border: "#D8C5A5",
-                accent: "#762B35",
+                accent: effectiveAccent,
                 kicker: "#176B70",
                 slotBg: "rgba(121, 111, 96, 0.08)",
-                stamp: "#762B35"
+                stamp: effectiveAccent
             },
             white: {
                 bg: "#FFFFFF",
                 text: "#1F1F1D",
                 muted: "#6E6A63",
                 border: "#DDD6C7",
-                accent: "#762B35",
+                accent: effectiveAccent,
                 kicker: "#176B70",
                 slotBg: "rgba(121, 111, 96, 0.06)",
-                stamp: "#762B35"
+                stamp: effectiveAccent
             },
             dark: {
                 bg: "#232220",
                 text: "#F2E8D5",
                 muted: "#D8C5A5",
                 border: "#44423D",
-                accent: "#762B35",
+                accent: effectiveAccent,
                 kicker: "#B49A52",
                 slotBg: "rgba(242, 232, 213, 0.05)",
-                stamp: "#B49A52"
+                stamp: effectiveAccent
             }
         };
 
@@ -654,7 +897,7 @@ async function exportSheetAsPng() {
         const padTop = 76;
         const padBottom = 64;
         const headerH = 148;
-        const footerH = 136;
+        const footerH = 148;
 
         ctx.direction = isFa ? "rtl" : "ltr";
 
@@ -775,6 +1018,7 @@ async function exportSheetAsPng() {
             ctx.fillText(slot.caption || "", capX, rect.y + imgH + 28);
         });
 
+        // بخش کانسپت + علائم معماری + مهر پایین شیت
         const footerLineY = H - padBottom - footerH;
         ctx.strokeStyle = p.border;
         ctx.lineWidth = 2;
@@ -783,6 +1027,11 @@ async function exportSheetAsPng() {
         ctx.lineTo(W - padX, footerLineY);
         ctx.stroke();
 
+        const showNorth = toggleNorthArrow ? toggleNorthArrow.checked : false;
+        const showScale = toggleScaleBar ? toggleScaleBar.checked : false;
+        const reserveRight = showNorth || showScale ? 440 : 260;
+
+        ctx.direction = isFa ? "rtl" : "ltr";
         ctx.textAlign = isFa ? "right" : "left";
         ctx.fillStyle = p.muted;
         ctx.font = `bold 16px ${bodyFont}`;
@@ -795,16 +1044,37 @@ async function exportSheetAsPng() {
             previewConcept.textContent,
             startX,
             footerLineY + 70,
-            gridW - 260,
+            gridW - reserveRight,
             34,
             3
         );
 
+        // رسم فلش شمال و مقیاس خطی
+        const symbolY = footerLineY + 56;
+        if (!isFa) {
+            if (showNorth) {
+                drawNorthArrowOnCanvas(ctx, endX - 24, symbolY, p.text, p.accent);
+            }
+            if (showScale) {
+                const scaleX = showNorth ? endX - 285 : endX - 205;
+                drawScaleBarOnCanvas(ctx, scaleX, symbolY - 6, 200, p.text, p.muted, previewScale.textContent);
+            }
+        } else {
+            if (showNorth) {
+                drawNorthArrowOnCanvas(ctx, endX + 24, symbolY, p.text, p.accent);
+            }
+            if (showScale) {
+                const scaleX = showNorth ? endX + 85 : endX + 5;
+                drawScaleBarOnCanvas(ctx, scaleX, symbolY - 6, 200, p.text, p.muted, previewScale.textContent);
+            }
+        }
+
+        // مهر ARCHNOVA
         ctx.direction = "ltr";
         ctx.textAlign = isFa ? "left" : "right";
         ctx.fillStyle = p.stamp;
-        ctx.font = 'bold 30px Georgia, serif';
-        ctx.fillText("ARCHNOVA.", endX, H - padBottom - 10);
+        ctx.font = "bold 30px Georgia, serif";
+        ctx.fillText("ARCHNOVA.", endX, H - padBottom - 4);
 
         const pngDataUrl = canvas.toDataURL("image/png");
         const downloadLink = document.createElement("a");
@@ -816,8 +1086,8 @@ async function exportSheetAsPng() {
     } catch (err) {
         alert(
             isFa
-                ? "به دلیل محدودیت امنیتی مرورگر روی فایل‌های محلی (file://)، وقتی از عکس‌های پوشه پروژه استفاده شده باشد خروجی PNG مسدود می‌شود.\n\nراه‌حل:\n۱. از دکمه «خروجی / چاپ PDF» استفاده کنید (همیشه کار می‌کند).\n۲. یا عکس را از گالری الهام / آپلود از سیستم وارد کنید.\n۳. یا سایت را با Live Server در VS Code (یا روی اینترنت) باز کنید."
-                : "Browser security blocks PNG export on local file:// pages when using local folder images.\n\nSolutions:\n1. Use 'Export / Print PDF' (always works).\n2. Use Live Inspiration images or upload from your PC.\n3. Open the project via VS Code Live Server or a web host."
+                ? "به دلیل محدودیت امنیتی مرورگر روی فایل‌های محلی (file://)، وقتی از عکس‌های پوشه پروژه استفاده شده باشد خروجی PNG مسدود می‌شود.\n\nراه‌حل:\n۱. از لینک آنلاین گیت‌هاب استفاده کنید.\n۲. یا از دکمه «خروجی / چاپ PDF» استفاده کنید."
+                : "Browser security blocks PNG export on local file:// pages when using local folder images.\n\nSolutions:\n1. Use your live GitHub Pages link.\n2. Or use 'Export / Print PDF'."
         );
     } finally {
         exportPngBtn.textContent = originalBtnText;
@@ -836,7 +1106,12 @@ resetSheetBtn.addEventListener("click", function () {
         return { src: "", caption: caption, fit: "cover" };
     });
     selectedSlotIndex = 0;
+    activeAccent = "#762B35";
+    if (toggleNorthArrow) toggleNorthArrow.checked = true;
+    if (toggleScaleBar) toggleScaleBar.checked = true;
     localStorage.removeItem(DRAFT_KEY);
+    applyCanvasClasses();
+    syncArchSymbols();
     renderSlots();
     showSaveStatus(isFa ? "✓ شیت پاک شد" : "✓ Sheet cleared");
 });
@@ -847,3 +1122,159 @@ applyCanvasClasses();
 syncTitleBlock(false);
 renderSlots();
 renderSidebarProjects();
+
+// =========================================================
+// DRAG & DROP: UPLOAD FROM DESKTOP + SWAP FRAMES ON SHEET
+// =========================================================
+
+(function initSheetDragAndDrop() {
+    if (!sheetSlots) return;
+
+    let draggedSlotIndex = null;
+
+    // فعال‌سازی قابلیت کشیدن فقط برای فریم‌هایی که تصویر دارند
+    function enableFrameDragging() {
+        sheetSlots.querySelectorAll(".sheet-slot").forEach(function (slotEl) {
+            const frame = slotEl.querySelector(".slot-frame");
+            const img = frame ? frame.querySelector("img") : null;
+
+            if (frame) {
+                frame.setAttribute("draggable", img ? "true" : "false");
+                frame.classList.toggle("is-draggable", Boolean(img));
+            }
+            if (img) {
+                img.setAttribute("draggable", "false");
+            }
+        });
+    }
+
+    function clearDragVisuals() {
+        sheetSlots.querySelectorAll(".sheet-slot").forEach(function (el) {
+            el.classList.remove("is-dragging", "is-drag-over");
+        });
+    }
+
+    // جلوگیری از باز شدن ناخواسته عکس در مرورگر اگر کنار فریم رها شد
+    ["dragover", "drop"].forEach(function (evtName) {
+        window.addEventListener(evtName, function (event) {
+            if (
+                event.dataTransfer &&
+                event.dataTransfer.types &&
+                Array.from(event.dataTransfer.types).includes("Files")
+            ) {
+                event.preventDefault();
+            }
+        });
+    });
+
+    sheetSlots.addEventListener("dragstart", function (event) {
+        if (
+            document.body.classList.contains("sheet-preview-mode") ||
+            event.target.closest(".slot-controls, .slot-caption")
+        ) {
+            event.preventDefault();
+            return;
+        }
+
+        const slotEl = event.target.closest(".sheet-slot");
+        if (!slotEl) return;
+
+        const idx = Number(slotEl.getAttribute("data-index"));
+        if (!slotsData[idx] || !slotsData[idx].src) {
+            event.preventDefault();
+            return;
+        }
+
+        draggedSlotIndex = idx;
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("text/plain", String(idx));
+        slotEl.classList.add("is-dragging");
+    });
+
+    sheetSlots.addEventListener("dragover", function (event) {
+        if (document.body.classList.contains("sheet-preview-mode")) return;
+
+        const slotEl = event.target.closest(".sheet-slot");
+        if (!slotEl) return;
+
+        event.preventDefault();
+        const targetIndex = Number(slotEl.getAttribute("data-index"));
+        event.dataTransfer.dropEffect = draggedSlotIndex !== null ? "move" : "copy";
+
+        sheetSlots.querySelectorAll(".sheet-slot").forEach(function (el) {
+            const isTarget = el === slotEl && targetIndex !== draggedSlotIndex;
+            el.classList.toggle("is-drag-over", isTarget);
+        });
+    });
+
+    sheetSlots.addEventListener("dragleave", function (event) {
+        const slotEl = event.target.closest(".sheet-slot");
+        if (slotEl && !slotEl.contains(event.relatedTarget)) {
+            slotEl.classList.remove("is-drag-over");
+        }
+    });
+
+    sheetSlots.addEventListener("drop", function (event) {
+        event.preventDefault();
+        clearDragVisuals();
+
+        if (document.body.classList.contains("sheet-preview-mode")) {
+            draggedSlotIndex = null;
+            return;
+        }
+
+        const targetSlot = event.target.closest(".sheet-slot");
+        if (!targetSlot) {
+            draggedSlotIndex = null;
+            return;
+        }
+
+        const targetIndex = Number(targetSlot.getAttribute("data-index"));
+
+        // حالت ۱: کشیدن مستقیم عکس از پوشه کامپیوتر روی فریم
+        const files = event.dataTransfer ? event.dataTransfer.files : null;
+        if (files && files.length > 0) {
+            const imageFile = Array.from(files).find(function (f) {
+                return f.type.startsWith("image/") || /\.(jpe?g|png|webp|gif)$/i.test(f.name);
+            });
+
+            if (imageFile) {
+                const reader = new FileReader();
+                reader.onload = function (loadEvent) {
+                    slotsData[targetIndex].src = loadEvent.target.result;
+                    selectedSlotIndex = targetIndex;
+                    renderSlots();
+                    saveDraft();
+                };
+                reader.readAsDataURL(imageFile);
+            }
+
+            draggedSlotIndex = null;
+            return;
+        }
+
+        // حالت ۲: جابه‌جایی دو فریم با کشیدن روی هم
+        if (draggedSlotIndex !== null && draggedSlotIndex !== targetIndex) {
+            const temp = slotsData[draggedSlotIndex];
+            slotsData[draggedSlotIndex] = slotsData[targetIndex];
+            slotsData[targetIndex] = temp;
+
+            selectedSlotIndex = targetIndex;
+            renderSlots();
+            saveDraft();
+        }
+
+        draggedSlotIndex = null;
+    });
+
+    sheetSlots.addEventListener("dragend", function () {
+        clearDragVisuals();
+        draggedSlotIndex = null;
+    });
+
+    // همگام‌سازی خودکار بعد از هر بار تغییر چیدمان یا رندر مجدد فریم‌ها
+    const slotObserver = new MutationObserver(enableFrameDragging);
+    slotObserver.observe(sheetSlots, { childList: true });
+
+    enableFrameDragging();
+})();

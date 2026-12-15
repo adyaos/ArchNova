@@ -40,7 +40,7 @@
                 <p>ابزار چیدمان شیت ارائه معماری</p>
             </div>
 
-            <!-- 1. Layout & Paper Settings -->
+                        <!-- 1. Layout & Paper Settings -->
             <section class="control-section">
                 <h3>1. Layout & Paper</h3>
 
@@ -70,7 +70,29 @@
                         </select>
                     </div>
                 </div>
+
+                <label class="control-label" id="accentColorLabel">Board Accent Color</label>
+                <div class="accent-swatches" id="accentSwatches">
+                    <button type="button" class="accent-swatch active" data-color="#762B35" style="--swatch: #762B35;" title="Crimson"></button>
+                    <button type="button" class="accent-swatch" data-color="#176B70" style="--swatch: #176B70;" title="Turquoise"></button>
+                    <button type="button" class="accent-swatch" data-color="#263F70" style="--swatch: #263F70;" title="Lapis"></button>
+                    <button type="button" class="accent-swatch" data-color="#B49A52" style="--swatch: #B49A52;" title="Gold"></button>
+                    <button type="button" class="accent-swatch" data-color="#302F2B" style="--swatch: #302F2B;" title="Charcoal"></button>
+                </div>
+
+                <label class="control-label" id="archSymbolsLabel">Architectural Symbols</label>
+                <div class="symbol-toggles">
+                    <label class="symbol-toggle">
+                        <input type="checkbox" id="toggleNorthArrow" checked>
+                        <span id="northArrowLabel">North Arrow</span>
+                    </label>
+                    <label class="symbol-toggle">
+                        <input type="checkbox" id="toggleScaleBar" checked>
+                        <span id="scaleBarLabel">Graphic Scale Bar</span>
+                    </label>
+                </div>
             </section>
+
 
             <!-- 2. Architectural Title Block -->
             <section class="control-section">
@@ -127,6 +149,10 @@
             <!-- 4. Export Actions -->
             <section class="control-section export-actions">
                 <p class="autosave-status" id="autosaveStatus">✓ Auto-save active</p>
+                                <button type="button" id="previewModeBtn" class="designer-btn preview-btn">
+                    Fullscreen Preview
+                </button>
+
 
                 <button type="button" id="exportPdfBtn" class="designer-btn primary-btn">
                     Export / Print PDF
@@ -184,9 +210,34 @@
                         <span class="meta-label">CONCEPT STATEMENT</span>
                         <p id="previewConcept">A contemporary architectural study exploring natural daylight, tectonic clarity, and spatial sequence.</p>
                     </div>
-                    <div class="sheet-stamp">
-                        <span>ARCHNOVA.</span>
+                                        <div class="sheet-footer-meta">
+                        <div class="sheet-arch-symbols" id="sheetArchSymbols">
+                            <div class="arch-scale-bar" id="sheetScaleBar" dir="ltr">
+                                <div class="scale-bar-graphic">
+                                    <span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="scale-bar-labels">
+                                    <span>0</span>
+                                    <span id="scaleMidLabel">2.5</span>
+                                    <span id="scaleMaxLabel">5m</span>
+                                </div>
+                            </div>
+
+                            <div class="arch-north-arrow" id="sheetNorthArrow" dir="ltr" title="North">
+                                <svg viewBox="0 0 48 56" xmlns="http://www.w3.org/2000/svg">
+                                    <text x="24" y="10" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">N</text>
+                                    <circle cx="24" cy="34" r="16" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.55" />
+                                    <polygon points="24,16 24,34 17,40" fill="var(--sheet-accent, #762B35)" />
+                                    <polygon points="24,16 31,40 24,34" fill="none" stroke="currentColor" stroke-width="1.2" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="sheet-stamp">
+                            <span>ARCHNOVA.</span>
+                        </div>
                     </div>
+
                 </footer>
 
             </div>

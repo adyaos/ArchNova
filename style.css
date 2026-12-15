@@ -2381,3 +2381,286 @@ html[dir="rtl"] .nav-badge {
 .nav-badge.badge-pop {
     animation: badgePop 0.28s ease;
 }
+/* =========================================================
+   SHEET DESIGNER PRO TOOLS: SYMBOLS, ACCENT & FULLSCREEN
+   ========================================================= */
+
+/* دایره‌های انتخاب رنگ کارتوش */
+.accent-swatches {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.accent-swatch {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    border: 2px solid rgba(48, 47, 43, 0.18);
+    background-color: var(--swatch);
+    cursor: pointer;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.accent-swatch:hover {
+    transform: scale(1.12);
+}
+
+.accent-swatch.active {
+    border-color: var(--ivory);
+    box-shadow: 0 0 0 2px var(--swatch);
+    transform: scale(1.1);
+}
+
+/* تیک‌های فلش شمال و مقیاس خطی */
+.symbol-toggles {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.symbol-toggle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    color: var(--charcoal);
+    cursor: pointer;
+}
+
+.symbol-toggle input {
+    width: 15px;
+    height: 15px;
+    accent-color: var(--turquoise);
+    cursor: pointer;
+}
+
+/* اعمال رنگ انتخاب‌شده روی خط کارتوش، مهر و فریم انتخاب‌شده */
+.sheet-header {
+    border-bottom-color: var(--sheet-accent, var(--crimson));
+}
+
+.sheet-stamp,
+.theme-dark .sheet-stamp {
+    color: var(--sheet-accent, var(--crimson));
+}
+
+.sheet-slot.selected .slot-frame {
+    border-color: var(--sheet-accent, var(--crimson));
+}
+
+/* چیدمان علائم معماری کنار مهر پایین شیت */
+.sheet-footer-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+html[dir="rtl"] .sheet-footer-meta {
+    align-items: flex-start;
+}
+
+.sheet-arch-symbols {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.arch-north-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 40px;
+    color: inherit;
+}
+
+.arch-north-arrow svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.arch-scale-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    width: 112px;
+}
+
+.scale-bar-graphic {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    height: 6px;
+    border: 1px solid currentColor;
+}
+
+.scale-bar-graphic span:nth-child(odd) {
+    background-color: currentColor;
+}
+
+.scale-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    color: var(--muted);
+    line-height: 1;
+}
+
+.theme-dark .scale-bar-labels {
+    color: var(--sandstone);
+}
+
+/* دکمه پیش‌نمایش تمام‌صفحه */
+.preview-btn {
+    border: 1px solid var(--lapis);
+    background-color: var(--lapis);
+    color: var(--ivory);
+    margin-bottom: 10px;
+}
+
+.preview-btn:hover {
+    border-color: var(--turquoise);
+    background-color: var(--turquoise);
+}
+
+/* نوار شناور خروج در حالت تمام‌صفحه */
+.preview-floating-bar {
+    position: fixed;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3000;
+    display: none;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 12px;
+    border-radius: 999px;
+    background-color: rgba(35, 34, 32, 0.92);
+    border: 1px solid rgba(216, 197, 165, 0.35);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+body.sheet-preview-mode .preview-floating-bar {
+    display: flex;
+}
+
+.preview-bar-btn {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.preview-bar-btn.exit-btn {
+    background-color: rgba(242, 232, 213, 0.14);
+    color: var(--ivory);
+}
+
+.preview-bar-btn.exit-btn:hover {
+    background-color: var(--crimson);
+}
+
+.preview-bar-btn.print-btn {
+    background-color: var(--gold);
+    color: var(--charcoal);
+}
+
+.preview-bar-btn.print-btn:hover {
+    opacity: 0.9;
+}
+
+/* مخفی کردن محیط ادیتور و نمایش شیک شیت در حالت تمام‌صفحه */
+body.sheet-preview-mode .header,
+body.sheet-preview-mode .footer,
+body.sheet-preview-mode .designer-sidebar,
+body.sheet-preview-mode .stage-hint,
+body.sheet-preview-mode .slot-controls {
+    display: none !important;
+}
+
+body.sheet-preview-mode .designer-workspace {
+    display: block;
+    min-height: 100vh;
+    background-color: #1f1e1c;
+}
+
+body.sheet-preview-mode .designer-stage {
+    min-height: 100vh;
+    justify-content: center;
+    padding: 74px 28px 36px;
+}
+
+body.sheet-preview-mode .sheet-canvas {
+    max-width: 1120px;
+    box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+}
+
+body.sheet-preview-mode .sheet-canvas.portrait {
+    max-width: 740px;
+}
+
+body.sheet-preview-mode .sheet-slot.selected .slot-frame {
+    border: 1px solid var(--border);
+    box-shadow: none;
+}
+
+@media print {
+    .preview-floating-bar {
+        display: none !important;
+    }
+}
+
+/* =========================================================
+   SHEET DESIGNER DRAG & DROP VISUAL FEEDBACK
+   ========================================================= */
+
+.slot-frame.is-draggable {
+    cursor: grab;
+}
+
+.slot-frame.is-draggable:active {
+    cursor: grabbing;
+}
+
+.sheet-slot.is-dragging .slot-frame {
+    opacity: 0.45;
+    transform: scale(0.98);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.sheet-slot.is-drag-over .slot-frame {
+    border: 2px dashed var(--turquoise) !important;
+    box-shadow: inset 0 0 0 3px rgba(23, 107, 112, 0.16);
+}
+
+.sheet-slot.is-drag-over .slot-frame::after {
+    content: "Drop to place / swap";
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: rgba(23, 107, 112, 0.72);
+    color: var(--ivory);
+    font-family: var(--font-body);
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 0.4px;
+    pointer-events: none;
+}
+
+html[dir="rtl"] .sheet-slot.is-drag-over .slot-frame::after {
+    content: "برای قرار دادن یا جابه‌جایی رها کنید";
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    letter-spacing: 0;
+}
