@@ -491,3 +491,98 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 })();
 
+// =========================================================
+// GLOBAL DARK MODE TOGGLE (ALL PAGES + PERSISTENT STORAGE)
+// =========================================================
+
+(function initArchNovaDarkMode() {
+    const THEME_KEY = "archnova_theme";
+    const isFaPage = document.documentElement.dir === "rtl";
+
+    const moonSvg = `
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+    `.trim();
+
+    const sunSvg = `
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+    `.trim();
+
+    function getSavedTheme() {
+        try {
+            return localStorage.getItem(THEME_KEY) === "dark" ? "dark" : "light";
+        } catch {
+            return "light";
+        }
+    }
+
+    function applyTheme(theme) {
+        const isDark = theme === "dark";
+        document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+
+        const btn = document.querySelector("#themeToggleBtn");
+        if (btn) {
+            btn.innerHTML = isDark ? sunSvg : moonSvg;
+            const label = isDark
+                ? isFaPage
+                    ? "تغییر به حالت روشن"
+                    : "Switch to Light Mode"
+                : isFaPage
+                  ? "تغییر به حالت شب"
+                  : "Switch to Dark Mode";
+            btn.setAttribute("title", label);
+            btn.setAttribute("aria-label", label);
+            btn.setAttribute("aria-pressed", String(isDark));
+        }
+    }
+
+    // اعمال فوری تم ذخیره‌شده هنگام باز شدن صفحه
+    applyTheme(getSavedTheme());
+
+    // ساخت دکمه تغییر تم داخل نوار بالای صفحه
+    const nav = document.querySelector(".navigation");
+    if (nav && !document.querySelector("#themeToggleBtn")) {
+        const toggleBtn = document.createElement("button");
+        toggleBtn.type = "button";
+        toggleBtn.id = "themeToggleBtn";
+        toggleBtn.className = "theme-toggle-btn";
+        nav.appendChild(toggleBtn);
+
+        applyTheme(getSavedTheme());
+
+        toggleBtn.addEventListener("click", function () {
+            const nextTheme =
+                document.documentElement.getAttribute("data-theme") === "dark"
+                    ? "light"
+                    : "dark";
+            try {
+                localStorage.setItem(THEME_KEY, nextTheme);
+            } catch {
+                // نادیده گرفتن خطای دسترسی به حافظه
+            }
+            applyTheme(nextTheme);
+        });
+    }
+
+    // هماهنگ‌سازی تم هنگام بازگشت با دکمه Back یا تغییر در تب دیگر
+    window.addEventListener("storage", function (event) {
+        if (event.key === THEME_KEY) {
+            applyTheme(getSavedTheme());
+        }
+    });
+
+    window.addEventListener("pageshow", function () {
+        applyTheme(getSavedTheme());
+    });
+})();

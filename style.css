@@ -2664,3 +2664,348 @@ html[dir="rtl"] .sheet-slot.is-drag-over .slot-frame::after {
     font-family: "Vazirmatn", Tahoma, sans-serif;
     letter-spacing: 0;
 }
+
+/* =========================================================
+   DARK MODE TOGGLE BUTTON & GLOBAL DARK THEME
+   ========================================================= */
+
+.theme-toggle-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    margin-inline-start: 6px;
+    border: 1px solid rgba(121, 111, 96, 0.35);
+    border-radius: 50%;
+    background-color: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.theme-toggle-btn:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+    transform: rotate(-12deg);
+}
+
+.header.header-designer .theme-toggle-btn {
+    border-color: rgba(242, 232, 213, 0.35);
+    color: var(--ivory);
+}
+
+.header.header-designer .theme-toggle-btn:hover {
+    background-color: rgba(242, 232, 213, 0.12);
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+/* انتقال نرم بین حالت روشن و شب */
+body,
+.header,
+.live-inspiration,
+.pin-card,
+.designer-sidebar,
+.designer-stage,
+.mini-project-item,
+.control-input {
+    transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+/* پالت حالت شب روی کل سایت */
+html[data-theme="dark"] body {
+    background-color: #161513;
+    color: #ede3d2;
+}
+
+/* هدر در حالت شب */
+html[data-theme="dark"] .header:not(.header-designer) {
+    background-color: rgba(24, 22, 20, 0.94);
+    border-bottom-color: rgba(216, 197, 165, 0.16);
+}
+
+html[data-theme="dark"] .header:not(.header-designer) .logo,
+html[data-theme="dark"] .header:not(.header-designer) .navigation a,
+html[data-theme="dark"] .header:not(.header-designer) .lang-btn,
+html[data-theme="dark"] .header:not(.header-designer) .theme-toggle-btn {
+    color: #ede3d2;
+}
+
+html[data-theme="dark"] .header:not(.header-designer) .navigation a:hover {
+    color: var(--gold);
+}
+
+html[data-theme="dark"] .header.header-designer {
+    background-color: #19294a;
+    border-bottom-color: rgba(180, 154, 82, 0.3);
+}
+
+/* بخش‌های صفحه اصلی و صفحه جزئیات پروژه */
+html[data-theme="dark"] .hero,
+html[data-theme="dark"] .categories,
+html[data-theme="dark"] .project-detail,
+html[data-theme="dark"] .project-content,
+html[data-theme="dark"] .project-gallery-section {
+    background-color: #161513;
+    color: #ede3d2;
+}
+
+html[data-theme="dark"] .categories h2,
+html[data-theme="dark"] .project-detail h1,
+html[data-theme="dark"] .project-detail h2,
+html[data-theme="dark"] .live-header h2 {
+    color: #e2c686;
+}
+
+html[data-theme="dark"] .category-card,
+html[data-theme="dark"] .project-card,
+html[data-theme="dark"] .project-meta-card,
+html[data-theme="dark"] .meta-box {
+    background-color: #211f1c;
+    border-color: rgba(216, 197, 165, 0.16);
+    color: #ede3d2;
+}
+
+html[data-theme="dark"] .category-card p,
+html[data-theme="dark"] .project-card p,
+html[data-theme="dark"] .project-detail p,
+html[data-theme="dark"] .live-header p,
+html[data-theme="dark"] .live-status-text,
+html[data-theme="dark"] .empty-mini-note,
+html[data-theme="dark"] .stage-hint {
+    color: #b7aa96;
+}
+
+/* بخش گالری الهام پینترستی */
+html[data-theme="dark"] .live-inspiration {
+    background-color: #181715;
+    color: #ede3d2;
+    border-top-color: rgba(216, 197, 165, 0.14);
+}
+
+html[data-theme="dark"] .live-search-form input,
+html[data-theme="dark"] .control-input,
+html[data-theme="dark"] .search-input {
+    background-color: #23211e;
+    border-color: rgba(216, 197, 165, 0.22);
+    color: #f2e8d5;
+}
+
+html[data-theme="dark"] .live-search-form input::placeholder,
+html[data-theme="dark"] .control-input::placeholder {
+    color: #8f8473;
+}
+
+html[data-theme="dark"] .live-chip {
+    background-color: #23211e;
+    border-color: rgba(216, 197, 165, 0.2);
+    color: #e5d9c5;
+}
+
+html[data-theme="dark"] .live-chip:hover {
+    border-color: #36b3ba;
+    color: #6ad2d8;
+}
+
+html[data-theme="dark"] .live-chip.active {
+    background-color: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--ivory);
+}
+
+html[data-theme="dark"] .pin-card,
+html[data-theme="dark"] .pin-skeleton-card {
+    background-color: #22201d;
+    border-color: rgba(216, 197, 165, 0.16);
+}
+
+html[data-theme="dark"] .pin-card:hover {
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+html[data-theme="dark"] .pin-title {
+    color: #ede3d2;
+}
+
+html[data-theme="dark"] .pin-image-wrap,
+html[data-theme="dark"] .pin-skeleton-img {
+    background: linear-gradient(90deg, #252320 25%, #33302b 50%, #252320 75%);
+    background-size: 200% 100%;
+}
+
+html[data-theme="dark"] .pin-image-wrap.is-loaded {
+    background: #252320;
+}
+
+html[data-theme="dark"] .pin-skeleton-line {
+    background-color: #312e29;
+}
+
+html[data-theme="dark"] .live-loading,
+html[data-theme="dark"] .live-empty {
+    border-color: rgba(216, 197, 165, 0.22);
+    color: #b7aa96;
+}
+
+html[data-theme="dark"] .live-load-more,
+html[data-theme="dark"] .live-retry-btn {
+    border-color: var(--gold);
+    color: #e2c686;
+}
+
+html[data-theme="dark"] .live-load-more:hover,
+html[data-theme="dark"] .live-retry-btn:hover {
+    background-color: var(--crimson);
+    border-color: var(--crimson);
+    color: var(--ivory);
+}
+
+/* محیط طراح شیت (بدون تغییر دادن رنگ کاغذ انتخابی روی خود شیت) */
+html[data-theme="dark"] .designer-workspace {
+    background-color: #141311;
+}
+
+html[data-theme="dark"] .designer-sidebar {
+    background-color: #1d1b19;
+    border-inline-end-color: rgba(216, 197, 165, 0.16);
+    color: #ede3d2;
+}
+
+html[data-theme="dark"] .control-section {
+    border-bottom-color: rgba(216, 197, 165, 0.14);
+}
+
+html[data-theme="dark"] .control-section h3 {
+    color: #e2c686;
+}
+
+html[data-theme="dark"] .control-label,
+html[data-theme="dark"] .symbol-toggle,
+html[data-theme="dark"] .saved-projects-block h4,
+html[data-theme="dark"] .saved-live-block h4 {
+    color: #c8bba6;
+}
+
+html[data-theme="dark"] .mini-project-item {
+    background-color: #262420;
+    border-color: rgba(216, 197, 165, 0.16);
+}
+
+html[data-theme="dark"] .mini-project-info strong {
+    color: #f2e8d5;
+}
+
+html[data-theme="dark"] .mini-project-info span {
+    color: #a99c87;
+}
+
+html[data-theme="dark"] .mini-btn {
+    background-color: #1a1816;
+    border-color: rgba(216, 197, 165, 0.24);
+    color: #ede3d2;
+}
+
+html[data-theme="dark"] .mini-btn:hover {
+    background-color: var(--turquoise);
+    border-color: var(--turquoise);
+    color: var(--ivory);
+}
+
+html[data-theme="dark"] .designer-stage {
+    background-color: #121110;
+}
+
+html[data-theme="dark"] .sheet-canvas {
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .autosave-status {
+    color: #6ad2d8;
+}
+
+html[data-theme="dark"] .footer {
+    background-color: #100f0e;
+    border-top: 1px solid rgba(216, 197, 165, 0.14);
+    color: #b7aa96;
+}
+
+@media print {
+    html[data-theme="dark"] body {
+        background-color: #ffffff !important;
+        color: #1f1f1d !important;
+    }
+}
+/* =========================================================
+   DARK MODE: FEATURED PROJECTS FILTER PANEL / MODAL
+   ========================================================= */
+
+/* پس‌زمینه کادر اصلی پنل یا پنجره فیلتر */
+html[data-theme="dark"] .filter-panel,
+html[data-theme="dark"] .filter-drawer,
+html[data-theme="dark"] .filter-modal-content,
+html[data-theme="dark"] .filter-dialog,
+html[data-theme="dark"] .filter-box,
+html[data-theme="dark"] .filter-card,
+html[data-theme="dark"] .filter-menu,
+html[data-theme="dark"] .filter-dropdown,
+html[data-theme="dark"] .filter-sidebar,
+html[data-theme="dark"] .filter-content,
+html[data-theme="dark"] .modal-content,
+html[data-theme="dark"] .modal-box,
+html[data-theme="dark"] #filterPanel,
+html[data-theme="dark"] #filterDrawer,
+html[data-theme="dark"] #filterMenu,
+html[data-theme="dark"] #filterBox,
+html[data-theme="dark"] #filterSidebar {
+    background-color: #1e1c1a !important;
+    border-color: rgba(216, 197, 165, 0.2) !important;
+    color: #ede3d2 !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* تیترها، برچسب‌ها و متن‌های داخل پنل فیلتر */
+html[data-theme="dark"] [class*="filter" i] h2,
+html[data-theme="dark"] [class*="filter" i] h3,
+html[data-theme="dark"] [class*="filter" i] h4,
+html[data-theme="dark"] [id*="filter" i] h2,
+html[data-theme="dark"] [id*="filter" i] h3,
+html[data-theme="dark"] [id*="filter" i] h4 {
+    color: #e2c686 !important;
+}
+
+html[data-theme="dark"] [class*="filter" i] label,
+html[data-theme="dark"] [class*="filter" i] p,
+html[data-theme="dark"] [id*="filter" i] label,
+html[data-theme="dark"] [id*="filter" i] p {
+    color: #d4c7b4;
+}
+
+/* ورودی‌ها، کشویی‌ها و تیک‌های داخل پنل فیلتر */
+html[data-theme="dark"] [class*="filter" i] input,
+html[data-theme="dark"] [class*="filter" i] select,
+html[data-theme="dark"] [id*="filter" i] input,
+html[data-theme="dark"] [id*="filter" i] select {
+    background-color: #262420;
+    border-color: rgba(216, 197, 165, 0.24);
+    color: #f2e8d5;
+}
+
+html[data-theme="dark"] [class*="filter" i] input[type="checkbox"],
+html[data-theme="dark"] [class*="filter" i] input[type="radio"],
+html[data-theme="dark"] [id*="filter" i] input[type="checkbox"],
+html[data-theme="dark"] [id*="filter" i] input[type="radio"] {
+    accent-color: var(--turquoise);
+}
+
+/* خط جداکننده و دکمه بستن داخل پنل */
+html[data-theme="dark"] [class*="filter" i] hr,
+html[data-theme="dark"] [id*="filter" i] hr {
+    border-color: rgba(216, 197, 165, 0.16);
+}
+
+html[data-theme="dark"] [class*="filter" i] [class*="close" i],
+html[data-theme="dark"] [id*="filter" i] [class*="close" i] {
+    color: #ede3d2;
+}
