@@ -586,3 +586,97 @@ document.addEventListener("DOMContentLoaded", function () {
         applyTheme(getSavedTheme());
     });
 })();
+
+// =========================================================
+// RESPONSIVE MOBILE HAMBURGER MENU (ALL PAGES)
+// =========================================================
+
+(function initArchNovaMobileMenu() {
+    const header = document.querySelector(".header");
+    const nav = document.querySelector(".navigation");
+    if (!header || !nav || document.querySelector("#mobileMenuBtn")) return;
+
+    const isFaPage = document.documentElement.dir === "rtl";
+
+    // اطمینان از اینکه هدر برای قرارگیری دقیق منوی کشویی موقعیت معتبر دارد
+    if (window.getComputedStyle(header).position === "static") {
+        header.style.position = "relative";
+    }
+
+    const menuIconSvg = `
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+    `.trim();
+
+    const closeIconSvg = `
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+    `.trim();
+
+    const menuBtn = document.createElement("button");
+    menuBtn.type = "button";
+    menuBtn.id = "mobileMenuBtn";
+    menuBtn.className = "mobile-menu-btn";
+    menuBtn.setAttribute("aria-expanded", "false");
+    menuBtn.setAttribute("aria-label", isFaPage ? "باز کردن منو" : "Open menu");
+    menuBtn.innerHTML = menuIconSvg;
+
+    nav.parentNode.insertBefore(menuBtn, nav);
+
+    function setMenuState(open) {
+        nav.classList.toggle("mobile-open", open);
+        menuBtn.classList.toggle("is-open", open);
+        menuBtn.setAttribute("aria-expanded", String(open));
+        menuBtn.setAttribute(
+            "aria-label",
+            open
+                ? isFaPage
+                    ? "بستن منو"
+                    : "Close menu"
+                : isFaPage
+                  ? "باز کردن منو"
+                  : "Open menu"
+        );
+        menuBtn.innerHTML = open ? closeIconSvg : menuIconSvg;
+    }
+
+    menuBtn.addEventListener("click", function (event) {
+        event.stopPropagation();
+        setMenuState(!nav.classList.contains("mobile-open"));
+    });
+
+    // بستن خودکار منو بعد از کلیک روی هر لینک
+    nav.addEventListener("click", function (event) {
+        if (event.target.closest("a")) {
+            setMenuState(false);
+        }
+    });
+
+    // بستن منو با کلیک بیرون از هدر
+    document.addEventListener("click", function (event) {
+        if (
+            nav.classList.contains("mobile-open") &&
+            !header.contains(event.target)
+        ) {
+            setMenuState(false);
+        }
+    });
+
+    // بستن منو با کلید Esc یا بزرگ شدن صفحه
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && nav.classList.contains("mobile-open")) {
+            setMenuState(false);
+        }
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 820 && nav.classList.contains("mobile-open")) {
+            setMenuState(false);
+        }
+    });
+})();
